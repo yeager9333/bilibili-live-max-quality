@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "B站助手·直播最高画质 & 音频切换",
+  "version": "1.9.1",
+  "description": "B站与抖音直播间自动最高画质（含B站点赞/福袋、抖音界面净化与B站动态区跨站开播监控）；双站全站一键切换音频输出设备并统一记忆。支持 Edge / Chrome（111+）。",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://live.douyin.com/*",
+    "https://webcast.amemv.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "B站助手·直播最高画质 & 音频切换"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/mascot.jpg"],
+      "matches": ["*://*.bilibili.com/*", "*://*.douyin.com/*"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://*.bilibili.com/*", "*://*.douyin.com/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["*://*.bilibili.com/*", "*://*.douyin.com/*"],
+      "js": ["audio-output.js", "main.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    }
+  ]
+}
